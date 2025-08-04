@@ -1,0 +1,20 @@
+{{ form_start(form) }}
+{# {{ form_widget(form) }} #}
+<div class="form-floating m-3">
+    {{ form_widget(form.titre, {'attr': {'class': 'form-control', 'placeholder': ''} }) }}
+    {{ form_label(form.titre) }}
+    {{ form_errors(form.titre) }}
+</div>
+<div class="form-floating m-3">
+    {{ form_widget(form.contenue, {'attr': {'class': 'form-control', 'placeholder': ''} }) }}
+    {{ form_label(form.contenue) }}
+    {{ form_errors(form.contenue) }}
+</div>
+<div class="form-floating m-3">
+    {{ form_widget(form.categorie, {'attr': {'class': 'form-select', 'placeholder': ''} }) }}
+    {{ form_label(form.categorie) }}
+    {{ form_errors(form.categorie) }}
+</div>
+
+<button class="btn m-3 btn-primary">{{ button_label|default('Save') }}</button>
+{{ form_end(form) }}

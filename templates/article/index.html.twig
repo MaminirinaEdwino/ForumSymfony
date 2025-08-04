@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Vos articles{% endblock %}
+
+{% block body %}
+    <h1 class="m-2" style="text-align: center;">Vos articles</h1>
+    {% for row in articles %}
+    <div class="card m-5">
+        <div class="card-body">
+            <h4 class="card-title"> <a href="{{ path('app_article_show', {'id': row.id}) }}">{{ row.titre }}</a></h4>
+            <h6 class="card-subtitle mb-2 text-muted">{{ row.categorie.nom }} {{row.datepublication|date('d-m-y h:m:s')}}
+            </h6>
+            <p class="card-text">{{ row.contenue }}</p>
+            {% set Like = 0 %}
+            {% set Dislike = 0 %}
+            {% set Liked = false %}
+            {% set Dislike = false %}
+            {% set ReactionId = 0 %}
+            {% for react in row.reactions %}
+            {% if react.reaction == true %}
+                {% set Like = Like + 1 %}
+            {% elseif react.reaction == false %}
+                {% set Dislike = Dislike + 1 %}
+            {% endif %}
+            {% if app.user %}
+            {% if react.reaction == true and react.auteur.id == app.user.id and react.article.id == row.id %}
+            {% set Liked = true %}
+            {% set ReactionId = react.id %}
+            {% elseif react.reaction == false and react.auteur.id == app.user.id and react.article.id == row.id %}
+            {% set Dislike = true %}
+            {% set ReactionId = react.id %}
+            {% else %}
+            
+            {% endif %}
+            {% endif %}
+            {% endfor %}
+            {% if app.user %}
+            {% if Liked == false %}
+            <a href="{{ path('app_reaction_like', {'id': row.id}) }}" class="card-link"> {{Like}} Like</a>
+            {% else %}
+            <a href="{{ path('app_reaction_remove', {'id': ReactionId}) }}" class="card-link">{{Like}} Like</a>
+            {% endif %}
+            {% if Dislike ==false %}
+            <a href="{{ path('app_reaction_dislike', {'id': row.id}) }}" class="card-link">{{Dislike}} Dislike</a>
+            {% else %}
+            <a href="{{ path('app_reaction_remove', {'id': ReactionId}) }}" class="card-link">{{Dislike}} Dislike</a>
+            {% endif %}
+            {% endif %}
+            
+            <a href="{{ path('app_article_show', {'id': row.id}) }}" class="card-link">{{row.commentaires|length}}
+                Commentaire </a>
+        </div>
+    </div>
+    {% endfor %}
+
+    <a href="{{ path('app_article_new') }}" class="btn ">Publier article</a>
+{% endblock %}
